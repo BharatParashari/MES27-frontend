@@ -1,0 +1,41 @@
+@font-face { font-family: 'Nirman Cinzel'; src: url('./fonts/cinzel-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Nirman Cinzel'; src: url('./fonts/cinzel-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Nirman Logo'; src: url('./fonts/cinzel-decorative-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Nirman Sans'; src: url('./fonts/dm-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Nirman Pixel'; src: url('./fonts/silkscreen-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.nirman-footer {
+  --sepia:#2d0000; --red:#963232; --linen:#f5f0e1; --camo:#87875a; --pine:#1e230f; --gold:#d9b26e;
+  --f-logo:'Nirman Logo',serif; --f-head:'Nirman Cinzel',serif; --f-pix:'Nirman Pixel',monospace; --f-body:'Nirman Sans',sans-serif;
+  --bw:2.5px; --smooth:cubic-bezier(.2,.8,.2,1);
+  box-sizing:border-box; background:var(--pine); color:var(--linen); padding:56px 0 30px; font:16px/1.6 var(--f-body);
+}
+.nirman-footer *, .nirman-footer *::before, .nirman-footer *::after { box-sizing:border-box; }
+.nirman-footer .wrap { width:min(1180px,100% - 40px); margin:0 auto; }
+.nirman-footer a { color:inherit; }
+.nirman-footer p { color:rgba(245,240,225,.75); font-size:14.5px; margin:0 0 12px; }
+.nirman-footer .footer-arch { display:flex; flex-direction:column; align-items:center; gap:18px; margin:0 auto 64px; padding:0 20px; text-decoration:none; color:var(--linen); }
+.nirman-footer .footer-arch svg { display:block; width:min(400px,82%); height:auto; overflow:visible; }
+.nirman-footer .footer-arch .arch-line { stroke:var(--camo); stroke-width:1.1; stroke-linejoin:round; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; }
+.nirman-footer .footer-arch .arch-key { fill:var(--red); opacity:0; }
+.nirman-footer .arch-words { text-align:center; font:700 clamp(12px,1.5vw,16px)/1.8 var(--f-head); letter-spacing:.14em; text-transform:uppercase; opacity:0; }
+.nirman-footer .footer-arch:focus-visible { outline:2px solid var(--gold); outline-offset:8px; }
+.nirman-footer .footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px; }
+.nirman-footer .footer-brand { display:flex; align-items:center; gap:18px; margin-bottom:10px; }
+.nirman-footer .footer-logo { font:900 48px/1 var(--f-logo); margin:0; color:var(--linen); text-shadow:4px 4px 0 var(--red); }
+.nirman-footer .seal { display:flex; flex-direction:column; align-items:center; justify-content:center; width:84px; height:84px; border-radius:50%; flex:none; transform:rotate(-10deg); background:var(--red); color:var(--linen); border:3px solid var(--gold); box-shadow:0 0 0 4px var(--red),3px 5px 0 4px rgba(0,0,0,.35); text-align:center; line-height:1; }
+.nirman-footer .seal b { font:900 14px/1 var(--f-head); letter-spacing:.04em; }
+.nirman-footer .seal small { display:block; font:700 9px/1 var(--f-pix); margin-top:5px; opacity:.85; }
+.nirman-footer .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border:var(--bw) solid var(--sepia); border-radius:12px; box-shadow:4px 4px 0 var(--sepia); font:700 15px/1 var(--f-head); letter-spacing:.06em; text-transform:uppercase; text-decoration:none; white-space:nowrap; transition:transform .15s var(--smooth),box-shadow .15s var(--smooth); }
+.nirman-footer .btn:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--sepia); }
+.nirman-footer .btn:active { transform:translate(3px,3px); box-shadow:1px 1px 0 var(--sepia); }
+.nirman-footer .btn-red { background:var(--red); color:var(--linen); margin-top:10px; }
+.nirman-footer .footer-h { font:700 12px/1 var(--f-pix) !important; letter-spacing:.1em; text-transform:uppercase; color:var(--gold) !important; margin:0 0 12px; }
+.nirman-footer .footer-grid > div:nth-child(2) a { display:block; padding:3px 0; text-decoration:none; font:700 15px/1.6 var(--f-head); }
+.nirman-footer .footer-grid > div:nth-child(2) a:hover { color:var(--gold); }
+.nirman-footer .footer-grid > div:nth-child(3) .footer-h:nth-of-type(2) { margin-top:20px; }
+.nirman-footer .footer-motto { text-align:center; margin:50px 0 0; font:700 12px/1 var(--f-pix) !important; letter-spacing:.14em; text-transform:uppercase; opacity:.5; }
+@media(max-width:1060px){.nirman-footer .footer-grid{grid-template-columns:1fr 1fr}.nirman-footer .footer-grid>div:first-child{grid-column:1/-1}}
+@media(max-width:680px){.nirman-footer .footer-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.nirman-footer .footer-arch .arch-line{stroke-dashoffset:0}.nirman-footer .footer-arch .arch-key,.nirman-footer .arch-words{opacity:1}}
+.nirman-footer-preview{min-height:100vh;background:#1e230f}
+.nirman-footer-preview .footer-runup{height:100vh;background:#1e230f}
