@@ -1,0 +1,159 @@
+/* ============================================================
+   MES X 2027 · AGENDA — "The Ascent Route"
+   Palette (from brand sheet)
+   ============================================================ */
+:root{
+  --sepia:#2D0000;
+  --sanguine:#963232;
+  --linen:#F5F0E1;
+  --camo:#87875A;
+  --pine:#1E230F;
+
+  --ink-soft:color-mix(in srgb,var(--sepia) 62%,var(--linen));
+  --line:color-mix(in srgb,var(--sepia) 14%,var(--linen));
+  --nav-h:72px;
+  --filters-h:56px;
+
+  --f-display:"Archivo","Arial Black",system-ui,sans-serif;
+  --f-serif:"Newsreader",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--linen);color:var(--sepia);font-family:var(--f-display);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--sanguine);outline-offset:3px}
+
+/* ---------- Stand-ins for the rest of the site (delete in production) ---------- */
+.mock-nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(20px,4vw,56px);background:color-mix(in srgb,var(--linen) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mock-logo{display:flex;align-items:center}
+.mock-logo img{height:58px;margin-left:-6px;width:auto;display:block;filter:drop-shadow(0 0 .6px rgba(45,0,0,.7)) drop-shadow(0 1px 2px rgba(45,0,0,.28))}
+.mock-links{display:flex;gap:clamp(14px,2.4vw,34px);align-items:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.mock-links a{color:var(--sepia);text-decoration:none;padding-bottom:4px;border-bottom:1px solid transparent}
+.mock-links a.on{border-color:var(--sanguine)}
+.mock-links .reg{border:1px solid var(--sanguine);color:var(--sanguine);padding:12px 20px}
+@media(max-width:820px){.mock-links a:not(.reg){display:none}}
+
+/* ============================================================
+   AGENDA SECTION
+   ============================================================ */
+.agenda{position:relative;padding:clamp(72px,9vw,128px) clamp(20px,4vw,56px) clamp(80px,10vw,140px);overflow:clip;
+  --indent:clamp(0px,4.6vw,72px)}
+/* blueprint dot-grid: nod to "Nirmaan" (construction) */
+.agenda::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(color-mix(in srgb,var(--sanguine) 22%,transparent) 1px,transparent 1.4px);
+  background-size:28px 28px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent 38%,transparent 70%,#000);
+          mask-image:linear-gradient(to bottom,#000,transparent 38%,transparent 70%,#000)}
+.agenda>*{position:relative}
+
+.ag-head{max-width:1320px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sanguine);font-weight:700;display:flex;gap:12px;align-items:center}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.ag-title{font-stretch:125%;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.015em;
+  font-size:clamp(44px,9.4vw,136px);margin:18px 0 22px;color:var(--sepia)}
+.ag-lede{font-family:var(--f-serif);font-style:italic;font-size:clamp(16px,1.5vw,20px);color:var(--ink-soft);max-width:46ch;line-height:1.5}
+.ag-lede b{font-style:normal;font-weight:600;color:var(--sanguine)}
+
+/* ---------- Filter bar (sticky under nav) ---------- */
+.filters{position:sticky;top:var(--nav-h);z-index:40;max-width:1320px;margin:clamp(36px,5vw,64px) auto 0;
+  min-height:var(--filters-h);display:flex;align-items:center;gap:10px 8px;flex-wrap:wrap;padding:10px 0;
+  background:linear-gradient(var(--linen) 82%,transparent)}
+.filters-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-right:10px;font-weight:600}
+.fbtn{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:9px 14px;border:1px solid var(--line);
+  color:var(--ink-soft);transition:.2s}
+.fbtn:hover{border-color:var(--sanguine);color:var(--sanguine)}
+.fbtn[aria-pressed="true"]{background:var(--sepia);border-color:var(--sepia);color:var(--linen)}
+.filters-count{margin-left:auto;font-family:var(--f-serif);font-style:italic;font-size:14px;color:var(--ink-soft)}
+@media(max-width:700px){.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters-count,.filters-label{display:none}.fbtn{flex:none}}
+
+/* ---------- Active-filter subheading ---------- */
+.f-sub{max-width:1320px;margin:clamp(18px,2.4vw,30px) auto 0;display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.f-sub-t{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.005em;line-height:1}
+.f-sub-n{font-family:var(--f-serif);font-style:italic;font-size:15px;color:var(--ink-soft)}
+
+/* ---------- Route layout ---------- */
+.route{max-width:1320px;margin:clamp(20px,3vw,40px) auto 0;display:grid;grid-template-columns:1fr 56px;gap:0}
+.route-main{position:relative;display:flex;flex-direction:column;gap:clamp(56px,8vw,112px)}
+.route-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+.r-base{fill:none;stroke:var(--sanguine);stroke-opacity:.35;stroke-width:1.4;stroke-dasharray:2 7;stroke-linecap:round}
+.r-prog{fill:none;stroke:var(--sanguine);stroke-width:2;stroke-linecap:round}
+.r-head{fill:var(--sanguine);opacity:0;transition:opacity .3s}
+.r-halo{fill:var(--sanguine);opacity:.18}
+
+/* ---------- Day block ---------- */
+.day{position:relative;z-index:1;display:grid;grid-template-columns:minmax(170px,232px) 1fr;column-gap:clamp(16px,3vw,48px);
+  margin-left:calc(var(--indent) * var(--n));border-top:1px solid var(--line);padding-top:30px;
+  opacity:0;transition:opacity .8s ease}
+.day.in{opacity:1}
+.day-meta{align-self:start;position:sticky;top:calc(var(--nav-h) + var(--filters-h) + 18px)}
+.elev{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sanguine);font-weight:700}
+.day-no{font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.4vw,56px);line-height:1;letter-spacing:-.01em;margin:10px 0 8px}
+.day-sub{font-family:var(--f-serif);font-style:italic;font-size:18px;color:var(--ink-soft)}
+.day-date{margin-top:14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+
+/* ---------- Sessions ---------- */
+.sessions{list-style:none}
+.session{position:relative;padding-left:44px;border-bottom:1px solid var(--line);transition:opacity .3s}
+.session.is-hidden,.day.is-hidden{display:none}
+.node{position:absolute;left:5px;top:31px;width:11px;height:11px;border-radius:50%;transform:translate(-50%,-50%) translateX(5.5px);
+  background:var(--linen);border:1.5px solid var(--sanguine);z-index:2;transition:background .3s,box-shadow .3s,transform .3s}
+.session.reached .node{background:var(--sanguine);box-shadow:0 0 0 5px color-mix(in srgb,var(--sanguine) 16%,transparent)}
+.row{width:100%;display:grid;grid-template-columns:112px 1fr auto;gap:8px 22px;align-items:start;padding:22px 0 20px}
+.time{font-size:12px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;padding-top:4px;color:var(--sepia)}
+.s-title{font-family:var(--f-serif);font-size:clamp(18px,1.7vw,21px);line-height:1.25;font-weight:400;transition:color .2s}
+.s-venue{margin-top:7px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.row:hover .s-title{color:var(--sanguine)}
+.chip{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:7px 11px 6px;border:1px solid currentColor;white-space:nowrap;margin-top:2px}
+.chip[data-t="ceremony"]{color:var(--sanguine);border-color:color-mix(in srgb,var(--sanguine) 55%,transparent)}
+.chip[data-t="talk"]{color:var(--sepia)}
+.chip[data-t="workshop"]{color:var(--sanguine)}
+.chip[data-t="competition"]{color:var(--sanguine);background:color-mix(in srgb,var(--sanguine) 9%,transparent)}
+.chip[data-t="networking"]{color:color-mix(in srgb,var(--camo) 62%,var(--pine));border-color:var(--camo);background:color-mix(in srgb,var(--camo) 14%,transparent)}
+
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.session.open .detail{grid-template-rows:1fr}
+.detail>div{overflow:hidden}
+.detail p{font-family:var(--f-serif);font-size:16px;line-height:1.55;color:var(--ink-soft);max-width:58ch;padding:0 0 6px 134px}
+.detail small{display:block;padding:8px 0 22px 134px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--sanguine)}
+.row .plus{display:none}
+
+@media(max-width:820px){
+  .agenda{--indent:0px}
+  .day{grid-template-columns:1fr;row-gap:18px}
+  .day-meta{position:static;padding-left:34px}
+  .row{grid-template-columns:1fr auto;padding:18px 0}
+  .time{grid-column:1/-1;padding:0}
+  .session{padding-left:34px}.node{top:25px}
+  .detail p,.detail small{padding-left:0}
+  .route{grid-template-columns:1fr}
+}
+
+/* ---------- Altimeter ---------- */
+.altimeter{position:relative}
+.alt-in{position:sticky;top:calc(var(--nav-h) + var(--filters-h) + 40px);height:min(54vh,440px);display:flex;gap:14px;justify-content:flex-end;align-items:stretch}
+.alt-text{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;gap:18px;align-items:center;justify-content:flex-end}
+.alt-val{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sanguine);font-variant-numeric:tabular-nums}
+.alt-lab{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.alt-track{position:relative;width:12px;
+  background:repeating-linear-gradient(to bottom,var(--ink-soft) 0 1px,transparent 1px 22px);
+  background-size:6px 100%;background-repeat:repeat-y;background-position:right top}
+.alt-track::before{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:var(--line)}
+.alt-mark{position:absolute;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--sanguine);transform:translateY(50%);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--sanguine) 18%,transparent)}
+@media(max-width:820px){
+  .altimeter{position:sticky;bottom:14px;z-index:30;height:auto;margin-top:20px}
+  .alt-in{position:static;height:auto;justify-content:center}
+  .alt-track{display:none}
+  .alt-text{writing-mode:horizontal-tb;transform:none;background:var(--sepia);padding:11px 18px;gap:12px;width:max-content;margin-left:auto;border-radius:99px}
+  .alt-val{color:var(--linen)}.alt-lab{color:var(--camo)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*{transition-duration:.01ms!important}
+}
+
+/* Keep every day heading on the same left alignment. */
+#agenda .day-meta{transform:translateX(calc(-1 * var(--indent) * var(--n)))}
+
+
