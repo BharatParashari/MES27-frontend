@@ -1,0 +1,127 @@
+.speaker-section {
+  padding: clamp(95px, 11vw, 170px) 0;
+  background: #963232;
+  color: #f5f0e1;
+}
+
+.speaker-wrap {
+  width: min(1420px, 100% - clamp(36px, 7vw, 120px));
+  margin: 0 auto;
+}
+
+.speaker-heading {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.speaker-kicker {
+  display: inline-flex;
+  padding: 5px 12px 4px;
+  border: 1px solid currentColor;
+  font: 700 12px/1.4 monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.speaker-heading h2 {
+  margin: 14px 0;
+  font: 900 clamp(56px, 7vw, 104px)/0.94 'DM Sans', sans-serif;
+  letter-spacing: -0.075em;
+}
+
+.speaker-heading p {
+  max-width: 560px;
+  color: rgba(245, 240, 225, 0.8);
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.5;
+}
+
+.speakers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.speaker:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.speaker:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.speaker-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 3.8;
+  overflow: hidden;
+  border: 1px solid #2d0000;
+  border-radius: 2px;
+  background: linear-gradient(145deg, #87875a, #1e230f);
+  transition: transform 0.3s ease;
+}
+
+.speaker-frame img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1) sepia(0.25);
+  transition: filter 0.4s ease;
+}
+
+.speaker:hover .speaker-frame {
+  transform: translateY(-6px) rotate(-2deg);
+}
+
+.speaker:hover img {
+  filter: none;
+}
+
+.speaker-initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f5f0e1;
+  font: 900 clamp(42px, 5vw, 72px)/1 'DM Sans', sans-serif;
+  letter-spacing: -0.08em;
+}
+
+.speaker h3 {
+  margin: 16px 0 4px;
+  font: 800 20px/1.2 'DM Sans', sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.speaker p {
+  margin: 0;
+  color: rgba(245, 240, 225, 0.8);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (min-width: 1061px) {
+  .speakers {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .speakers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 600px) {
+  .speakers {
+    gap: 16px;
+  }
+
+  .speaker h3 {
+    font-size: 17px;
+  }
+}
