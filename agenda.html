@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MES X 2027 · Agenda section prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/src/agenda/agenda.css">
+</head>
+<body>
+
+<!-- ───── stand-ins (remove) ───── -->
+<nav class="mock-nav">
+  <a class="mock-logo" href="#" aria-label="MES X 2027 home"><img src="/src/agenda/assets/mesx-logo.png" alt="MES X"></a>
+  <div class="mock-links">
+    <a href="#">About</a><a href="#">Experience</a><a href="#">Speakers</a><a href="#agenda" class="on">Agenda</a><a href="#">Partners</a>
+    <a href="#" class="reg">Register</a>
+  </div>
+</nav>
+
+<!-- ═════════════ AGENDA SECTION — copy from here ═════════════ -->
+<section class="agenda" id="agenda" aria-labelledby="ag-title">
+  <header class="ag-head">
+    <div>
+      <p class="eyebrow">04 · Agenda</p>
+      <h2 class="ag-title" id="ag-title">The Ascent<br>Route.</h2>
+      <p class="ag-lede">Three days, base camp to summit. Every summit is <b>built</b>, one session at a time. Session names, rooms and dates are placeholders until the schedule is confirmed.</p>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filter sessions by type" id="filters"></div>
+
+  <div class="f-sub" id="fsub" aria-live="polite"><h3 class="f-sub-t" id="fsubT"></h3><span class="f-sub-n" id="fsubN"></span></div>
+
+  <div class="route" id="route">
+    <div class="route-main" id="routeMain">
+      <svg class="route-svg" id="routeSvg" aria-hidden="true">
+        <path class="r-base" id="rBase"/>
+        <path class="r-prog" id="rProg"/>
+        <circle class="r-halo" id="rHalo" r="11"/>
+        <circle class="r-head" id="rHead" r="4.5"/>
+      </svg>
+      <!-- days are rendered by JS from AGENDA below -->
+    </div>
+
+    <aside class="altimeter" aria-hidden="true">
+      <div class="alt-in">
+        <div class="alt-text"><span class="alt-val" id="altVal">0 m</span><span class="alt-lab">Altitude</span></div>
+        <div class="alt-track" id="altTrack">
+          <span class="alt-mark" id="altMark"></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+<!-- ═════════════ AGENDA SECTION — to here ═════════════ -->
+
+<script src="/src/agenda/agenda.js"></script>
+</body>
+</html>
