@@ -1,0 +1,367 @@
+@font-face {
+  font-family: 'MES Archivo Expanded';
+  src: url('./assets/archivo-expanded-black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MES DM Sans';
+  src: url('../footer/fonts/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+.mes-sponsors {
+  --paper: #f5f0e1;
+  --ink: #2d0000;
+  --red: #963232;
+  --pine: #1e230f;
+  --gold: #e7c588;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 1rem/1.35 'MES DM Sans', sans-serif;
+}
+
+.mes-sponsors *, .mes-sponsors *::before, .mes-sponsors *::after { box-sizing: border-box; }
+.mes-sponsors :is(h2, h3, p, ul) { margin: 0; padding: 0; }
+.mes-sponsors :is(button, a) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.mes-sponsors :is(button, a):focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.scroll-expand--local { height: 100%; overflow: auto; container-type: size; }
+.scroll-expand--local .scroll-expand__stage { height: 100cqh; }
+.scroll-expand__track { height: 255svh; }
+.scroll-expand__stage {
+  --open: 0;
+  --closed: calc(1 - var(--open));
+  /* The crop and the spiral share the same starting bounds. */
+  --frame-top: calc((100% - var(--start-height, 58%)) / 2);
+  --frame-bottom: var(--frame-top);
+  --frame-left: calc((100% - var(--start-width, 42%)) * 0.9);
+  --frame-right: calc((100% - var(--start-width, 42%)) * 0.1);
+  --orbit-top: 12.5%;
+  --orbit-bottom: 12.5%;
+  --zoom: 1.35;
+  --scrim: 0;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  height: 100svh;
+  isolation: isolate;
+  background: radial-gradient(#96323233 0.8px, transparent 1px) 0 0 / 26px 26px;
+}
+.scroll-expand__stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--paper) 48%, transparent);
+}
+.scroll-expand__frame {
+  position: absolute;
+  inset: 0;
+  background: #631d1b;
+  clip-path: inset(
+    calc(var(--frame-top) * var(--closed))
+    calc(var(--frame-right) * var(--closed))
+    calc(var(--frame-bottom) * var(--closed))
+    calc(var(--frame-left) * var(--closed))
+    round var(--radius, 24px)
+  );
+  pointer-events: none;
+}
+.scroll-expand__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: luminosity;
+  opacity: 0.43;
+  transform-origin: 72% center;
+  transform: scale(var(--zoom));
+}
+.scroll-expand__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(35 2 1 / 97%), rgb(48 4 0 / 83%) 40%, transparent 72%),
+    linear-gradient(0deg, #230300ba, transparent 60%);
+  opacity: calc(0.55 + var(--scrim));
+}
+.scroll-expand__intro,
+.scroll-expand__overlay {
+  position: absolute;
+  inset: 0 auto 0 5.8%;
+  width: 43%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.scroll-expand__intro { pointer-events: none; }
+.mes-title-block { position: relative; width: 100%; }
+.mes-sponsors .mes-introduction {
+  max-width: min(44ch, 95%);
+  font: italic clamp(17px, 1.5vw, 24px)/1.45 Georgia, serif;
+  color: #5d3830;
+  text-wrap: pretty;
+  opacity: clamp(0, 1 - var(--open) * 6, 1);
+}
+.mes-sponsors .mes-edition,
+.mes-sponsors .scroll-expand__hint,
+.mes-directory small,
+.mes-count {
+  color: var(--red);
+  font: 700 clamp(11px, 0.88vw, 15px)/1.4 'Segoe UI', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+}
+.mes-edition { display: flex; align-items: center; gap: 14px; }
+.mes-edition::before { content: ''; width: 32px; height: 1px; background: currentColor; }
+.mes-sponsors h2, .mes-sponsors h3 {
+  font: 900 min(4.24vw, 10svh)/0.95 'MES Archivo Expanded', sans-serif;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.mes-sponsors h2 { width: 100%; margin: 1.6vw 0; padding-bottom: .1em; }
+.mes-sponsors h2 span { color: var(--red); }
+@media (min-width: 761px), (orientation: landscape) and (max-height: 560px) {
+  .mes-sponsors h2 {
+    --edge: calc((var(--frame-left) * var(--closed) - 5.8%) / 0.43);
+    background: linear-gradient(90deg, var(--ink) var(--edge), var(--paper) var(--edge));
+    background-clip: text;
+    color: transparent;
+  }
+  .mes-seal { opacity: clamp(0, 1.7 - var(--open) * 6, 1); }
+}
+.mes-seal {
+  width: min(8vw, 17svh);
+  position: absolute;
+  right: 3%;
+  top: -12%;
+  color: var(--red);
+  transform: rotate(-16deg);
+}
+.mes-sponsors .scroll-expand__hint {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  pointer-events: auto;
+  min-height: 44px;
+  margin-top: clamp(18px, 2.6vw, 46px);
+}
+.mes-sponsors .scroll-expand__hint[inert] { pointer-events: none; }
+.scroll-expand__hint span, .mes-sponsors .mes-playback {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid;
+  border-radius: 50%;
+  font: 400 24px/1 'MES DM Sans', sans-serif;
+}
+.scroll-expand__hint:hover span, .mes-sponsors .mes-playback:hover {
+  background: var(--red);
+  color: var(--paper);
+  border-color: var(--red);
+}
+
+/* The moving display stays over the photo while the frame expands behind it. */
+.mes-orbit {
+  position: absolute;
+  left: var(--frame-left);
+  right: var(--frame-right);
+  top: calc(var(--frame-top) * var(--closed) + var(--orbit-top) * var(--open));
+  bottom: calc(var(--frame-bottom) * var(--closed) + var(--orbit-bottom) * var(--open));
+}
+.infinite-spiral {
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 9%, black 91%, transparent);
+}
+.mes-sponsors .infinite-spiral__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: var(--card-radius);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 20px;
+  text-align: center;
+  font: 700 23px/1.15 'MES DM Sans', sans-serif;
+  overflow-wrap: anywhere;
+  box-shadow: 0 20px 48px #1a000060, inset 0 0 0 2px #fff6;
+  user-select: none;
+  will-change: transform;
+}
+.mes-sponsors .infinite-spiral__item[data-surface="pine"] {
+  background: var(--pine);
+  color: var(--paper);
+  padding: 12px;
+}
+.infinite-spiral__item img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  filter: grayscale(var(--mono));
+}
+.infinite-spiral__item:is(:hover, .is-selected) img { filter: grayscale(0); }
+.mes-orbit-caption {
+  position: absolute;
+  width: 100%;
+  top: calc(100% + 12px);
+  display: flex;
+  align-items: center;
+  gap: 1.25vw;
+  color: color-mix(in srgb, var(--ink), var(--paper) clamp(0%, var(--open) * 900% - 265%, 100%));
+}
+.mes-current, .mes-count { opacity: clamp(0, max(1 - var(--open) * 5, var(--open) * 5 - 3), 1); }
+.mes-current { font-size: clamp(14px, 1.2vw, 20px); line-height: 1.15; }
+.mes-current small {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 clamp(10px, 0.75vw, 12px)/1.2 'Segoe UI', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mes-count {
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-right: 1px solid;
+  padding-right: 1.25vw;
+}
+.mes-sponsors .mes-playback {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--paper);
+  color: var(--ink);
+  outline-color: var(--red);
+}
+.mes-sponsors .mes-playback:focus-visible { outline-color: var(--gold); box-shadow: 0 0 0 5px var(--ink); }
+
+/* Expanded sponsor directory */
+.scroll-expand__overlay {
+  color: var(--paper);
+  opacity: 0;
+}
+.mes-directory {
+  width: 100%;
+  max-height: 88%;
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-color: var(--gold) transparent;
+  scrollbar-width: thin;
+  padding: 6px;
+}
+.mes-directory .mes-edition { color: var(--gold); }
+.mes-directory .mes-introduction { display: none; }
+.mes-directory h3 { font-size: 2.65vw; margin: 1.8vh 0 4vh; }
+.mes-directory h3 span { color: var(--gold); }
+.mes-directory ul { list-style: none; border-bottom: 1px solid #f5f0e152; }
+.mes-directory li { border-top: 1px solid #f5f0e152; }
+.mes-directory li > :is(a, div) {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(8px, 1.55vh, 22px) 0;
+}
+.mes-directory small {
+  color: var(--gold);
+  font-size: clamp(10px, 0.76vw, 14px);
+  display: block;
+  margin-bottom: 0.25em;
+}
+.mes-directory strong {
+  display: block;
+  font-weight: 400;
+  font-size: clamp(17px, 1.85vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+  overflow-wrap: anywhere;
+}
+.mes-external { font-size: 1.45em; }
+.mes-directory :is(.is-current, li:hover, li:focus-within) { color: var(--gold); }
+
+@media (max-width: 760px) and ((min-height: 561px) or (orientation: portrait)) {
+  .scroll-expand__stage {
+    --frame-top: max(235px, 39%);
+    --frame-bottom: max(69px, 12%);
+    --frame-left: 5.5%;
+    --frame-right: 5.5%;
+    --orbit-top: 0.8%;
+    --orbit-bottom: 60.2%;
+  }
+  .scroll-expand__intro { inset: 0 5.5% auto; height: var(--frame-top); width: auto; }
+  .mes-sponsors h2 { font-size: min(8.9vw, 6svh); margin: 1.4svh 0; }
+  .mes-seal { top: -4%; width: min(16vw, 10svh); }
+  .mes-sponsors .mes-introduction { font-size: clamp(15px, 2svh, 18px); line-height: 1.3; max-width: 46ch; }
+  .mes-sponsors .scroll-expand__hint { margin-top: 1svh; gap: 9px; font-size: 10px; }
+  .scroll-expand__hint span { width: 30px; height: 30px; font-size: 18px; }
+  .mes-orbit-caption { top: calc(100% + 6px); gap: 12px; height: 44px; }
+  .mes-count { padding-right: 12px; }
+  .mes-orbit-caption .mes-current, .mes-count { opacity: clamp(0, 1 - var(--open) * 7, 1); }
+  .mes-orbit-caption { pointer-events: none; }
+  .mes-orbit-caption .mes-playback { pointer-events: auto; }
+  .mes-sponsors .mes-playback { transform: translateY(calc(-135% * var(--open))); }
+  .scroll-expand__overlay { width: auto; inset: 39% 4.5% 2%; }
+  .mes-directory { max-height: 100%; }
+  .mes-directory h3 { font-size: min(5.5vw, 4svh); margin: 6px 0 12px; }
+  .mes-directory strong { font-size: clamp(15px, 4vw, 20px); }
+  .mes-directory li > :is(a, div) { padding: clamp(4px, 1svh, 10px) 0; }
+  .scroll-expand__scrim { background: linear-gradient(0deg, #210100 0%, #270100ec 56%, #33000038); }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .scroll-expand__stage { --orbit-top: 21%; --orbit-bottom: 21%; }
+  .mes-orbit-caption { top: 100%; }
+  .mes-current { font-size: 13px; }
+  .mes-sponsors .mes-playback { width: 44px; height: 44px; }
+  .mes-sponsors h2 { margin: 2.5svh 0; }
+  .mes-sponsors .mes-introduction { font-size: 15px; line-height: 1.3; max-width: 100%; }
+  .mes-sponsors .scroll-expand__hint { margin-top: 2svh; }
+  .mes-directory { max-height: 95%; }
+  .mes-directory strong { font-size: 15px; }
+  .mes-directory li > :is(a, div) { padding: 4px 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .infinite-spiral__item img { transition: filter 240ms; }
+  .mes-directory li { transition: color 180ms; }
+  .mes-directory a:hover .mes-external { transform: translate(2px, -2px); }
+  .mes-external { transition: transform 180ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-expand__track { height: 100svh; }
+  .mes-directory .mes-introduction {
+    display: block;
+    color: var(--paper);
+    opacity: 1;
+    margin-bottom: 1em;
+  }
+}
